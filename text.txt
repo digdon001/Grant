@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Small Business Grants - Up to $50K Available</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .nav-cta {
+            background: #ffd700;
+            color: #333;
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .nav-cta:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 140px 0 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #ffd700;
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .urgency-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.2);
+            padding: 12px 25px;
+            border-radius: 50px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .pulse {
+            width: 12px;
+            height: 12px;
+            background: #ff4757;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ffd700;
+            color: #333;
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+            transition: all 0.3s;
+            margin: 10px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,215,0,0.4);
+        }
+
+        .secondary-cta {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            box-shadow: none;
+        }
+
+        .trust-badges {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            opacity: 0.9;
+        }
+
+        .trust-badges img {
+            height: 40px;
+            filter: brightness(0) invert(1);
+            opacity: 0.8;
+        }
+
+        /* Eligibility Checker */
+        .eligibility-section {
+            background: white;
+            padding: 60px 0;
+            margin-top: -40px;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+        }
+
+        .checker-box {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+            border: 2px solid #e0e0e0;
+        }
+
+        .checker-box h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #667eea;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkbox-item:hover {
+            background: #e8eaff;
+        }
+
+        .checkbox-item input {
+            width: 20px;
+            height: 20px;
+            accent-color: #667eea;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: #f8f9fa;
+            padding: 60px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 30px;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+        }
+
+        .testimonials .section-title {
+            color: white;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stars {
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+        }
+
+        .testimonial-author span {
+            display: block;
+            font-weight: normal;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Grant Types */
+        .grant-types {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .grant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .grant-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s;
+        }
+
+        .grant-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .grant-amount {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .grant-card h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .grant-card ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .grant-card li {
+            padding: 5px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .grant-card li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        /* FAQ */
+        .faq {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .faq-item {
+            max-width: 800px;
+            margin: 0 auto 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            background: #f8f9fa;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #e8eaff;
+        }
+
+        .faq-answer {
+            padding: 20px;
+            display: none;
+            color: #666;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .countdown {
+            font-size: 1.2rem;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            opacity: 0.8;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .disclaimer {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            max-width: 800px;
+            margin: 20px auto;
+            line-height: 1.6;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-button {
+                display: block;
+                margin: 10px auto;
+                max-width: 300px;
+            }
+
+            .stats-grid,
+            .testimonial-grid,
+            .grant-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                GrantFinder Pro
+            </div>
+            <a href="#checker" class="nav-cta">Check Eligibility</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="urgency-badge">
+                <div class="pulse"></div>
+                <span>Only 127 spots remaining this month</span>
+            </div>
+            <h1>Get Up to <span>$50,000</span> in Business Grants</h1>
+            <p class="hero-subtitle">Real funding for small businesses. Not a loan. Never repay. Check eligibility in 60 seconds.</p>
+            <a href="#checker" class="cta-button">Check If I Qualify →</a>
+            <a href="#how-it-works" class="cta-button secondary-cta">See How It Works</a>
+            
+            <div class="trust-badges">
+                <span>✓ Featured on Forbes</span>
+                <span>✓ 2,400+ Businesses Funded</span>
+                <span>✓ A+ BBB Rating</span>
+                <span>✓ 4.9/5 TrustScore</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility Checker -->
+    <section class="eligibility-section" id="checker">
+        <div class="container">
+            <div class="checker-box">
+                <h2>🎯 Check Your Eligibility (Free)</h2>
+                <form id="eligibilityForm">
+                    <div class="form-group">
+                        <label>What type of business do you own?</label>
+                        <select required>
+                            <option value="">Select business type...</option>
+                            <option>Restaurant/Food Service</option>
+                            <option>Retail/Storefront</option>
+                            <option>Professional Services</option>
+                            <option>Construction/Trades</option>
+                            <option>Technology/Startup</option>
+                            <option>Healthcare/Medical</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>How long have you been in business?</label>
+                        <select required>
+                            <option value="">Select time in business...</option>
+                            <option>Less than 6 months</option>
+                            <option>6 months - 1 year</option>
+                            <option>1-2 years</option>
+                            <option>2-5 years</option>
+                            <option>5+ years</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Number of employees?</label>
+                        <select required>
+                            <option value="">Select team size...</option>
+                            <option>Just me (Solopreneur)</option>
+                            <option>2-5 employees</option>
+                            <option>6-10 employees</option>
+                            <option>11-25 employees</option>
+                            <option>25+ employees</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estimated annual revenue?</label>
+                        <select required>
+                            <option value="">Select revenue range...</option>
+                            <option>Under $50K</option>
+                            <option>$50K - $100K</option>
+                            <option>$100K - $250K</option>
+                            <option>$250K - $500K</option>
+                            <option>$500K - $1M</option>
+                            <option>$1M+</option>
+                        </select>
+                    </div>
+
+                    <label style="display: block; margin: 20px 0 15px; font-weight: 600;">Do any of these apply to you?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox">
+                            <span>Woman-owned</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox">
+                            <span>Minority-owned</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox">
+                            <span>Veteran-owned</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox">
+                            <span>Located in rural area</span>
+                        </label>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 20px;">
+                        <label>Email address (to send your matches)</label>
+                        <input type="email" placeholder="you@yourbusiness.com" required>
+                    </div>
+
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p>Scanning 500+ grant programs...</p>
+                    </div>
+
+                    <div class="success-message" id="success">
+                        <h3>🎉 Great News! You Pre-Qualify</h3>
+                        <p>We found 3-5 grant programs matching your profile. Check your email for next steps.</p>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">See My Grant Matches →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">$47M+</span>
+                    <div class="stat-label">Grants Facilitated</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">2,400+</span>
+                    <div class="stat-label">Businesses Funded</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">94%</span>
+                    <div class="stat-label">Approval Rate</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">14 Days</span>
+                    <div class="stat-label">Average Funding Time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Check Eligibility</h3>
+                    <p>Answer 5 simple questions about your business. Takes 60 seconds. 100% free.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Get Matched</h3>
+                    <p>Our system scans 500+ federal, state, and private grant programs instantly.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Apply & Get Funded</h3>
+                    <p>We guide you through the application. Most grants deposit in 14-30 days.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Success Stories</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"I got $25,000 for my bakery's expansion. I thought grants were just for nonprofits until I found this. The whole process took 3 weeks."</p>
+                    <div class="testimonial-author">
+                        Maria Santos
+                        <span>Sweet Dreams Bakery, Austin TX</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"As a veteran-owned business, I qualified for two programs. Ended up with $40K total for new equipment. Zero repayment."</p>
+                    <div class="testimonial-author">
+                        James Wilson
+                        <span>Wilson Construction, Denver CO</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"We used our $15K grant to hire two new employees during our busiest season. Game changer for our growth."</p>
+                    <div class="testimonial-author">
+                        Aisha Johnson
+                        <span>TechFlow Solutions, Atlanta GA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grant Types -->
+    <section class="grant-types">
+        <div class="container">
+            <h2 class="section-title">Available Grant Programs</h2>
+            <div class="grant-grid">
+                <div class="grant-card">
+                    <div class="grant-amount">Up to $50K</div>
+                    <h3>Federal Small Business Grants</h3>
+                    <p>SDA, USDA, and Department of Commerce programs for qualifying businesses.</p>
+                    <ul>
+                        <li>No repayment required</li>
+                        <li>Can use for any business purpose</li>
+                        <li>Open to most industries</li>
+                    </ul>
+                </div>
+                <div class="grant-card">
+                    <div class="grant-amount">$10K - $25K</div>
+                    <h3>Women-Owned Business Grants</h3>
+                    <p>Specialized funding through Amber Grant, Tory Burch Foundation, and more.</p>
+                    <ul>
+                        <li>Monthly and annual awards</li>
+                        <li>Plus mentorship opportunities</li>
+                        <li>High approval rates</li>
+                    </ul>
+                </div>
+                <div class="grant-card">
+                    <div class="grant-amount">$5K - $100K</div>
+                    <h3>Minority Business Grants</h3>
+                    <p>MBDA programs, NAACP grants, and corporate diversity initiatives.</p>
+                    <ul>
+                        <li>Fast-track applications</li>
+                        <li>Technical assistance included</li>
+                        <li>Multiple programs stackable</li>
+                    </ul>
+                </div>
+                <div class="grant-card">
+                    <div class="grant-amount">Up to $250K</div>
+                    <h3>Rural & Agriculture Grants</h3>
+                    <p>USDA REAP grants for rural small businesses and farms.</p>
+                    <ul>
+                        <li>Covers renewable energy</li>
+                        <li>Equipment purchases eligible</li>
+                        <li>50% cost sharing available</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            
+            <div class="faq-item active">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Is this really free money? What's the catch?
+                    <span>−</span>
+                </div>
+                <div class="faq-answer">
+                    Yes, grants are truly free—no repayment, no interest, no equity taken. The "catch" is that you must use the funds for the stated purpose (equipment, hiring, expansion, etc.) and report on outcomes. We help you stay compliant.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Do I need good credit?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    No! Most grants don't check personal credit at all. They're awarded based on business potential, location, ownership demographics, or specific use cases—not credit scores.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    How long does it take to get funded?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Private grants: 2-4 weeks. State grants: 1-3 months. Federal grants: 3-6 months. We prioritize fast-turnaround programs for immediate needs.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Can I apply for multiple grants?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Absolutely! Many businesses stack 2-3 grants for major projects. We help you sequence applications to maximize your total funding.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    What industries qualify?
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    Most industries qualify! Restaurants, retail, construction, tech, healthcare, manufacturing, professional services, agriculture, and more. Some grants target specific sectors, but general small business grants are industry-agnostic.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Don't Leave Money on the Table</h2>
+            <p>Your competitors are applying right now.</p>
+            <div class="countdown" id="countdown">
+                ⏰ March grant cycle closes in: <span id="timer">14 days 06:42:18</span>
+            </div>
+            <br>
+            <a href="#checker" class="cta-button">Check My Eligibility Now →</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Partner Program</a>
+            </div>
+            <p>&copy; 2024 GrantFinder Pro. All rights reserved.</p>
+            <p class="disclaimer">
+                GrantFinder Pro is an independent service connecting businesses with grant opportunities. We are not affiliated with the SBA or any government agency. Results vary by business. Past performance does not guarantee future funding. Always consult with a financial advisor before making business decisions.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const item = element.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                faq.classList.remove('active');
+                faq.querySelector('.faq-question span').textContent = '+';
+            });
+            
+            // Open clicked if wasn't active
+            if (!isActive) {
+                item.classList.add('active');
+                element.querySelector('span').textContent = '−';
+            }
+        }
+
+        // Form Handling
+        document.getElementById('eligibilityForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            const loading = document.getElementById('loading');
+            const success = document.getElementById('success');
+            
+            btn.style.display = 'none';
+            loading.classList.add('active');
+            
+            // Simulate API call
+            setTimeout(() => {
+                loading.classList.remove('active');
+                success.classList.add('active');
+                
+                // Track conversion (replace with your analytics)
+                console.log('Lead captured:', new FormData(this));
+            }, 2500);
+        });
+
+        // Countdown Timer
+        function updateTimer() {
+            const now = new Date();
+            const end = new Date();
+            end.setDate(end.getDate() + 14);
+            
+            const diff = end - now;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('timer').textContent = 
+                `${days}d ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Exit Intent Popup (optional)
+        let exitShown = false;
+        document.addEventListener('mouseout', (e) => {
+            if (!exitShown && e.clientY < 0) {
+                exitShown = true;
+                // Could trigger modal here
+                console.log('Exit intent triggered');
+            }
+        });
+    </script>
+</body>
+</html>
